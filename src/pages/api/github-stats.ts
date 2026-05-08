@@ -22,6 +22,7 @@ export default async function handler(
         query: `
           query($username: String!) {
             user(login: $username) {
+              login
               repositories(ownerAffiliations: OWNER, isFork: false) {
                 totalCount
               }
@@ -38,6 +39,12 @@ export default async function handler(
                     }
                   }
                 }
+              }
+            }
+            viewer {
+              login
+              repositories(ownerAffiliations: OWNER, isFork: false) {
+                totalCount
               }
             }
           }
@@ -61,12 +68,18 @@ export default async function handler(
         if (user) {
           const col = user.contributionsCollection;
           const calendar = col?.contributionCalendar;
+          const viewer = gqlData?.data?.viewer;
+
+          let totalRepos = user.repositories?.totalCount || 0;
+          if (viewer && viewer.login.toLowerCase() === username.toLowerCase()) {
+            totalRepos = viewer.repositories?.totalCount || totalRepos;
+          }
 
           return res.status(200).json({
             totalCommits:
               (col?.totalCommitContributions || 0) +
               (col?.restrictedContributionsCount || 0),
-            totalRepos: user.repositories?.totalCount || 0,
+            totalRepos,
             calendar: calendar?.weeks || [],
             calendarTotal: calendar?.totalContributions || 0,
             source: 'graphql',
