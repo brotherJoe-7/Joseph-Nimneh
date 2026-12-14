@@ -1,13 +1,19 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  // Replace this with your actual custom domain once you buy it!
   siteUrl: 'https://joseph-nimneh.vercel.app',
-  generateRobotsTxt: true, // Automates creating robots.txt
+  generateRobotsTxt: true,
   sitemapSize: 7000,
-  exclude: ['/server-sitemap.xml'], // Example: exclude specific paths
+  exclude: ['/server-sitemap.xml', '/studio', '/studio/*', '/admin', '/api/*'],
   robotsTxtOptions: {
+    policies: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/studio', '/admin', '/api'],
+      },
+    ],
     additionalSitemaps: [
       'https://joseph-nimneh.vercel.app/sitemap.xml',
     ],
   },
-}
+};

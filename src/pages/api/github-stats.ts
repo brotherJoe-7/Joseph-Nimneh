@@ -1,5 +1,17 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
+export interface RecentPush {
+  id: string;
+  repoName: string;
+  isPrivate: boolean;
+  url: string | null;
+  language: string | null;
+  languageColor: string | null;
+  message: string;
+  pushedAt: string;
+  branch: string;
+}
+
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
@@ -10,17 +22,63 @@ export default async function handler(
     return res.status(400).json({ message: 'Username is required' });
   }
 
-  // Disable all caching — always return fresh live data
-  res.setHeader('Cache-Control', 'no-store, max-age=0, must-revalidate');
+  // Fresh near-real-time updates (60s CDN cache + background revalidation)
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
 
   const token = process.env.GITHUB_PAT;
 
   try {
-    // ── Strategy 1: GraphQL (requires PAT — full data including private) ──
+    // ── Strategy 1: GraphQL with PAT (full public + private repos, commits & live pushes) ──
     if (token) {
       const gqlQuery = {
         query: `
           query($username: String!) {
+            viewer {
+              login
+              repositories(
+                first: 12
+                ownerAffiliations: OWNER
+                isFork: false
+                orderBy: { field: PUSHED_AT, direction: DESC }
+              ) {
+                totalCount
+                nodes {
+                  id
+                  name
+                  isPrivate
+                  url
+                  pushedAt
+                  primaryLanguage {
+                    name
+                    color
+                  }
+                  defaultBranchRef {
+                    name
+                    target {
+                      ... on Commit {
+                        messageHeadline
+                        committedDate
+                      }
+                    }
+                  }
+                }
+              }
+              contributionsCollection {
+                totalCommitContributions
+                restrictedContributionsCount
+                totalPullRequestContributions
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      contributionCount
+                      date
+                      color
+                    }
+                  }
+                }
+              }
+            }
             user(login: $username) {
               login
               repositories(ownerAffiliations: OWNER, isFork: false) {
@@ -41,12 +99,6 @@ export default async function handler(
                 }
               }
             }
-            viewer {
-              login
-              repositories(ownerAffiliations: OWNER, isFork: false) {
-                totalCount
-              }
-            }
           }
         `,
         variables: { username },
@@ -63,17 +115,45 @@ export default async function handler(
 
       if (gqlRes.ok) {
         const gqlData = await gqlRes.json();
+        const viewer = gqlData?.data?.viewer;
         const user = gqlData?.data?.user;
+        const isViewerTarget =
+          viewer && viewer.login?.toLowerCase() === username.toLowerCase();
 
-        if (user) {
-          const col = user.contributionsCollection;
+        const target = isViewerTarget ? viewer : user;
+
+        if (target) {
+          const col = target.contributionsCollection;
           const calendar = col?.contributionCalendar;
-          const viewer = gqlData?.data?.viewer;
+          const totalRepos = target.repositories?.totalCount || 0;
 
-          let totalRepos = user.repositories?.totalCount || 0;
-          if (viewer && viewer.login.toLowerCase() === username.toLowerCase()) {
-            totalRepos = viewer.repositories?.totalCount || totalRepos;
-          }
+          // Build privacy-safe recent pushes across both public & private repos
+          const rawNodes = isViewerTarget ? viewer.repositories?.nodes || [] : [];
+          const recentPushes: RecentPush[] = rawNodes
+            .filter((r: any) => Boolean(r?.pushedAt))
+            .slice(0, 6)
+            .map((repo: any) => {
+              const isPrivate = Boolean(repo.isPrivate);
+              const branch = repo.defaultBranchRef?.name || 'main';
+              const headline =
+                repo.defaultBranchRef?.target?.messageHeadline || 'Pushed latest updates';
+              const pushedAt =
+                repo.defaultBranchRef?.target?.committedDate || repo.pushedAt;
+
+              return {
+                id: repo.id,
+                repoName: isPrivate ? 'Private Repository' : repo.name,
+                isPrivate,
+                url: isPrivate ? null : repo.url,
+                language: repo.primaryLanguage?.name || null,
+                languageColor: repo.primaryLanguage?.color || null,
+                message: isPrivate
+                  ? 'Pushed commits to a private repository'
+                  : headline,
+                pushedAt,
+                branch,
+              };
+            });
 
           return res.status(200).json({
             totalCommits:
@@ -82,14 +162,16 @@ export default async function handler(
             totalRepos,
             calendar: calendar?.weeks || [],
             calendarTotal: calendar?.totalContributions || 0,
+            recentPushes,
+            includesPrivate: isViewerTarget,
             source: 'graphql',
           });
         }
       }
     }
 
-    // ── Strategy 2: REST fallback (public data only, no calendar) ──
-    const [userRes, searchRes] = await Promise.all([
+    // ── Strategy 2: Public REST fallback (no PAT configured) ──
+    const [userRes, searchRes, eventsRes] = await Promise.all([
       fetch(`https://api.github.com/users/${username}`, {
         headers: { 'Accept': 'application/vnd.github.v3+json' },
       }),
@@ -97,10 +179,14 @@ export default async function handler(
         `https://api.github.com/search/commits?q=author:${username}&per_page=1`,
         { headers: { 'Accept': 'application/vnd.github.cloak-preview+json' } }
       ),
+      fetch(`https://api.github.com/users/${username}/events/public?per_page=20`, {
+        headers: { 'Accept': 'application/vnd.github.v3+json' },
+      }),
     ]);
 
     let totalCommits = 0;
     let totalRepos = 0;
+    let recentPushes: RecentPush[] = [];
 
     if (userRes.ok) {
       const u = await userRes.json();
@@ -110,12 +196,38 @@ export default async function handler(
       const s = await searchRes.json();
       totalCommits = s.total_count || 0;
     }
+    if (eventsRes.ok) {
+      const events = await eventsRes.json();
+      if (Array.isArray(events)) {
+        recentPushes = events
+          .filter((ev: any) => ev.type === 'PushEvent')
+          .slice(0, 6)
+          .map((ev: any) => {
+            const fullName: string = ev.repo?.name || '';
+            const shortName = fullName.includes('/') ? fullName.split('/')[1] : fullName;
+            const firstCommit = ev.payload?.commits?.[0]?.message?.split('\n')[0];
+            return {
+              id: ev.id,
+              repoName: shortName || 'Repository',
+              isPrivate: false,
+              url: fullName ? `https://github.com/${fullName}` : null,
+              language: null,
+              languageColor: null,
+              message: firstCommit || 'Pushed latest commits',
+              pushedAt: ev.created_at,
+              branch: (ev.payload?.ref || 'refs/heads/main').replace('refs/heads/', ''),
+            };
+          });
+      }
+    }
 
     return res.status(200).json({
       totalCommits,
       totalRepos,
       calendar: [],
       calendarTotal: 0,
+      recentPushes,
+      includesPrivate: false,
       source: 'rest',
     });
   } catch (error) {
@@ -126,6 +238,8 @@ export default async function handler(
       totalRepos: 0,
       calendar: [],
       calendarTotal: 0,
+      recentPushes: [],
+      includesPrivate: false,
     });
   }
 }

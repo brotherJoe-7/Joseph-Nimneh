@@ -1,6 +1,9 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /api
 
 # Host
 Host: https://joseph-nimneh.vercel.app

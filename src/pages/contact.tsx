@@ -5,11 +5,32 @@ import { Mail, MessageSquare, User, Send, CheckCircle2, Github, Linkedin, Phone 
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 6000);
+    setSubmitting(true);
+    setError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message || 'Could not send message. Please try again.');
+      } else {
+        setSubmitted(true);
+        setForm({ name: '', email: '', message: '', website: '' });
+      }
+    } catch {
+      setError('Network error. Please email jnimneh20@gmail.com directly.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -116,6 +137,17 @@ export default function ContactPage() {
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot anti-spam field */}
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               <div>
                 <label className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2 ml-1">
                   <User size={12} className="inline mr-1.5" /> Full Name
@@ -123,6 +155,8 @@ export default function ContactPage() {
                 <input
                   required
                   type="text"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="e.g. Samuel Johnson"
                   className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium placeholder:text-slate-400"
                 />
@@ -135,6 +169,8 @@ export default function ContactPage() {
                 <input
                   required
                   type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="samuel@company.com"
                   className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium placeholder:text-slate-400"
                 />
@@ -147,16 +183,23 @@ export default function ContactPage() {
                 <textarea
                   required
                   rows={6}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell me about your project or inquiry..."
                   className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium placeholder:text-slate-400 resize-none"
                 ></textarea>
               </div>
 
+              {error && (
+                <p className="text-red-500 text-xs font-bold text-center">{error}</p>
+              )}
+
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-3 py-5 bg-indigo-600 text-white rounded-full font-black text-lg uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-100 dark:shadow-none active:scale-95"
+                disabled={submitting}
+                className="w-full flex items-center justify-center gap-3 py-5 bg-indigo-600 text-white rounded-full font-black text-lg uppercase tracking-widest hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 transition-all shadow-xl shadow-indigo-100 dark:shadow-none active:scale-95"
               >
-                Send Message <Send size={20} />
+                {submitting ? 'Sending…' : 'Send Message'} <Send size={20} />
               </button>
             </form>
           )}
