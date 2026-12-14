@@ -15,7 +15,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <h2 className="text-4xl font-black text-red-600 dark:text-red-500 tracking-tighter mb-3 leading-none">JN.</h2>
+            <h2 className="text-4xl font-black text-indigo-600 dark:text-indigo-400 tracking-tighter mb-3 leading-none">JN.</h2>
             <p className="text-slate-500 dark:text-slate-400 max-w-xs font-medium leading-relaxed text-sm">
               IT Student building secure, intelligent, and impactful digital solutions.
             </p>
@@ -26,7 +26,7 @@ export default function Footer() {
             {['/', '/projects', '/blog', '/resume', '/contact'].map((href, i) => {
               const labels = ['Home', 'Projects', 'Blog', 'Resume', 'Contact'];
               return (
-                <Link key={href} href={href} className="text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-500 transition-colors">
+                <Link key={href} href={href} className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   {labels[i]}
                 </Link>
               );
@@ -42,7 +42,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-red-600 dark:hover:bg-red-600 hover:text-white dark:hover:text-white hover:border-red-600 transition-all shadow-sm"
+                className="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-indigo-600 dark:hover:bg-indigo-600 hover:text-white dark:hover:text-white hover:border-indigo-600 transition-all shadow-sm"
               >
                 {s.icon}
               </a>
@@ -53,7 +53,7 @@ export default function Footer() {
         <div className="mt-14 pt-8 border-t border-slate-50 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-400 dark:text-slate-500 text-xs font-black uppercase tracking-[0.15em]">
           <p className="flex items-center justify-center sm:justify-start gap-1">
             © {new Date().getFullYear()} Joseph Nimneh. All Rights Reserved.
-            <Link href="/studio" className="ml-1 text-[10px] font-black text-red-600 dark:text-red-500 opacity-60 hover:opacity-100 transition-opacity" title="Studio">
+            <Link href="/studio" className="ml-1 text-[10px] font-black text-indigo-600 dark:text-indigo-400 opacity-60 hover:opacity-100 transition-opacity" title="Studio">
               ST
             </Link>
           </p>

@@ -11,28 +11,28 @@
    THEME TOKENS (Tailwind v4 @theme syntax)
    ===================================================== */
 @theme {
-  --color-primary-50: #fef2f2;
-  --color-primary-100: #fee2e2;
-  --color-primary-200: #fecaca;
-  --color-primary-300: #fca5a5;
-  --color-primary-400: #f87171;
-  --color-primary-500: #ef4444;
-  --color-primary-600: #c02020;
-  --color-primary-700: #a01a1a;
-  --color-primary-800: #801515;
-  --color-primary-900: #601010;
-  --color-primary-950: #450a0a;
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
 }
 
 /* =====================================================
    CSS VARIABLES — Light mode defaults
    ===================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #020617;
+  --background: #f8fafc;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-border: #f1f5f9;
-  --primary: #c02020;
+  --card-border: #e2e8f0;
+  --primary: #4f46e5;
 }
 
 /* Dark mode overrides — applied when .dark is on <html> */
@@ -41,7 +41,7 @@
   --foreground: #f8fafc;
   --card: #0f172a;
   --card-border: #1e293b;
-  --primary: #ef4444;
+  --primary: #6366f1;
   color-scheme: dark;
 }
 

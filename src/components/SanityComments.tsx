@@ -86,7 +86,7 @@ export default function SanityComments({ postId, comments }: SanityCommentsProps
           comments.map((comment) => (
             <div key={comment._id} className="bg-slate-50 dark:bg-slate-900/40 p-6 md:p-8 rounded-[2rem] border border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center font-black text-lg">
+                <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center font-black text-lg">
                   {comment.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -130,7 +130,7 @@ export default function SanityComments({ postId, comments }: SanityCommentsProps
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Anonymous"
-                  className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium"
+                  className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export default function SanityComments({ postId, comments }: SanityCommentsProps
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="john@example.com"
-                  className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium"
+                  className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium"
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ export default function SanityComments({ postId, comments }: SanityCommentsProps
                 required
                 rows={5}
                 placeholder="What did you think of this article?"
-                className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium resize-none"
+                className="w-full px-6 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-slate-900 dark:text-white font-medium resize-none"
               ></textarea>
             </div>
 
@@ -169,7 +169,7 @@ export default function SanityComments({ postId, comments }: SanityCommentsProps
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-3 py-5 bg-red-600 text-white rounded-full font-black text-lg uppercase tracking-widest hover:bg-red-700 transition-all shadow-xl shadow-red-100 active:scale-95 disabled:bg-slate-300 disabled:shadow-none"
+              className="w-full flex items-center justify-center gap-3 py-5 bg-indigo-600 text-white rounded-full font-black text-lg uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-100 dark:shadow-none active:scale-95 disabled:bg-slate-300 disabled:shadow-none"
             >
               {submitting ? 'Submitting...' : 'Post Comment'} <Send size={20} />
             </button>

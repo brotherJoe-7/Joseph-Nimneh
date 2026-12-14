@@ -30,7 +30,7 @@ export const blogPosts: BlogPost[] = [
     date: 'March 24, 2026',
     readTime: '6 min read',
     tag: 'Cybersecurity',
-    tagColor: 'bg-red-50 text-red-600',
+    tagColor: 'bg-indigo-50 text-indigo-600',
   },
   {
     id: 2,

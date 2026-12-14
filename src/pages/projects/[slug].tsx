@@ -22,7 +22,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
       <div className="bg-slate-50 dark:bg-slate-950 min-h-screen pt-12 pb-32 transition-colors">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           
-          <Link href="/projects" className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 font-bold hover:text-red-600 dark:hover:text-red-500 transition-colors mb-10 group">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 font-bold hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors mb-10 group">
             <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" /> Back to Projects
           </Link>
 
@@ -41,12 +41,12 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             
             <div className="flex flex-wrap gap-4 mt-10">
               {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-8 py-4 bg-red-600 text-white rounded-full font-black text-base shadow-xl shadow-red-200 hover:bg-red-700 transition-all">
+                <a href={project.liveUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-8 py-4 bg-indigo-600 text-white rounded-full font-black text-base shadow-xl shadow-indigo-200 dark:shadow-indigo-900/30 hover:bg-indigo-700 transition-all">
                   <MonitorPlay size={20} /> View Live Demo
                 </a>
               )}
               {project.githubUrl && (
-                <a href={project.githubUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-8 py-4 bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-full font-black text-base hover:border-slate-400 dark:hover:border-red-500 transition-all">
+                <a href={project.githubUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-8 py-4 bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-full font-black text-base hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">
                   <Github size={20} /> View Source Code
                 </a>
               )}
@@ -69,8 +69,8 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             <div className="md:col-span-2 space-y-16">
               <section>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center">
-                    <Layers className="text-red-600 dark:text-red-400" size={20} />
+                  <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-950/50 rounded-xl flex items-center justify-center">
+                    <Layers className="text-indigo-600 dark:text-indigo-400" size={20} />
                   </div>
                   <h2 className="text-3xl font-black text-slate-900 dark:text-white">The Problem</h2>
                 </div>
@@ -79,8 +79,8 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
 
               <section>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center">
-                    <Cpu className="text-red-600 dark:text-red-400" size={20} />
+                  <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-950/50 rounded-xl flex items-center justify-center">
+                    <Cpu className="text-indigo-600 dark:text-indigo-400" size={20} />
                   </div>
                   <h2 className="text-3xl font-black text-slate-900 dark:text-white">The Solution</h2>
                 </div>
@@ -104,7 +104,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
                 <h3 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-6">Tech Stack</h3>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map(tag => (
-                    <span key={tag} className="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-red-500 transition-colors">
+                    <span key={tag} className="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition-colors">
                       {tag}
                     </span>
                   ))}

@@ -52,7 +52,7 @@ export default function BlogPostPage({ post, isLegacy }: Props) {
         >
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-500 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
           >
             <ArrowLeft size={16} /> All Articles
           </Link>
@@ -66,7 +66,7 @@ export default function BlogPostPage({ post, isLegacy }: Props) {
           className="mb-12"
         >
           {post.tag && (
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400">
               {post.tag}
             </span>
           )}
@@ -98,9 +98,9 @@ export default function BlogPostPage({ post, isLegacy }: Props) {
             prose-p:leading-relaxed prose-p:font-medium
             prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-black
             prose-li:text-slate-600 dark:prose-li:text-slate-300 prose-li:font-medium
-            prose-a:text-red-600 dark:prose-a:text-red-500 prose-a:no-underline hover:prose-a:underline
-            prose-blockquote:border-red-600 prose-blockquote:text-slate-500 dark:prose-blockquote:text-slate-400
-            prose-code:text-red-600 dark:prose-code:text-red-400
+            prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline
+            prose-blockquote:border-indigo-600 prose-blockquote:text-slate-500 dark:prose-blockquote:text-slate-400
+            prose-code:text-indigo-600 dark:prose-code:text-indigo-400
             prose-pre:bg-slate-900 dark:prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-800
           "
         >
@@ -115,7 +115,7 @@ export default function BlogPostPage({ post, isLegacy }: Props) {
                   <ul key={i} className="my-4 space-y-2 list-none pl-0">
                     {items.map((item: string, j: number) => (
                       <li key={j} className="flex items-start gap-3 text-slate-600 dark:text-slate-300 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-red-600 mt-2.5 shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-indigo-600 mt-2.5 shrink-0" />
                         <span dangerouslySetInnerHTML={{
                           __html: item.replace(/^[-\d.]+\s/, '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
                         }} />

@@ -24,7 +24,7 @@ export default function Home() {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="relative w-40 h-40 rounded-full overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-red-900/20"
+          className="relative w-40 h-40 rounded-full overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-2xl shadow-slate-200/60 dark:shadow-indigo-900/20"
         >
           <Image src="/profile.jpeg" alt="Joseph Nimneh" layout="fill" objectFit="cover" priority />
         </motion.div>
@@ -49,11 +49,11 @@ export default function Home() {
           className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-sm"
         >
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
           </span>
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            3rd Year IT Student @ Limkokwing University · Graduating 2027
+            Final-Year BSc (Hons) IT Student @ Limkokwing University · Expected Graduation 2027
           </span>
         </motion.div>
 
@@ -64,10 +64,10 @@ export default function Home() {
           transition={{ duration: 0.55, delay: 0.3 }}
           className="text-slate-600 dark:text-slate-400 text-lg sm:text-xl md:text-2xl max-w-2xl leading-relaxed font-medium"
         >
-          Studying Information Technology with a focus on{' '}
-          <span className="text-slate-900 dark:text-red-500 font-bold border-b-2 border-red-200 dark:border-red-900/50">Cybersecurity</span>,{' '}
-          <span className="text-slate-900 dark:text-red-500 font-bold border-b-2 border-red-200 dark:border-red-900/50">AI</span>, and{' '}
-          <span className="text-slate-900 dark:text-red-500 font-bold border-b-2 border-red-200 dark:border-red-900/50">Software Development</span>.
+          Final-year Information Technology student &amp; software developer specializing in{' '}
+          <span className="text-slate-900 dark:text-indigo-400 font-bold border-b-2 border-indigo-200 dark:border-indigo-800/70">Full-Stack Architecture</span>,{' '}
+          <span className="text-slate-900 dark:text-indigo-400 font-bold border-b-2 border-indigo-200 dark:border-indigo-800/70">Cybersecurity</span>, and{' '}
+          <span className="text-slate-900 dark:text-indigo-400 font-bold border-b-2 border-indigo-200 dark:border-indigo-800/70">AI-Driven Systems</span>.
         </motion.p>
 
         {/* CTA buttons - always visible */}
@@ -79,13 +79,13 @@ export default function Home() {
         >
           <Link
             href="/projects"
-            className="inline-flex items-center justify-center px-8 py-4 bg-red-600 text-white rounded-full font-black text-base sm:text-lg hover:bg-red-700 active:scale-95 transition-all shadow-xl shadow-red-200"
+            className="inline-flex items-center justify-center px-8 py-4 bg-indigo-600 text-white rounded-full font-black text-base sm:text-lg hover:bg-indigo-700 active:scale-95 transition-all shadow-xl shadow-indigo-200 dark:shadow-indigo-950/50"
           >
             Explore My Work <ArrowRight className="ml-2" size={20} />
           </Link>
           <Link
             href="/resume"
-            className="inline-flex items-center justify-center px-8 py-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-2 border-slate-100 dark:border-slate-800 rounded-full font-black text-base sm:text-lg hover:border-red-600 dark:hover:border-red-500 hover:text-red-600 dark:hover:text-red-500 active:scale-95 transition-all shadow-sm"
+            className="inline-flex items-center justify-center px-8 py-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-800 rounded-full font-black text-base sm:text-lg hover:border-indigo-600 dark:hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 active:scale-95 transition-all shadow-sm"
           >
             View Resume <span className="ml-2 opacity-30">↗</span>
           </Link>
@@ -93,31 +93,31 @@ export default function Home() {
       </section>
 
       {/* ── Career Paths ── */}
-      <section className="py-20 border-y border-slate-100 dark:border-slate-800">
+      <section className="py-20 border-y border-slate-200/70 dark:border-slate-800">
         <div className="grid md:grid-cols-3 gap-10">
           <div className="space-y-4">
-            <h2 className="text-2xl font-black uppercase text-red-600 tracking-tight">Career Paths</h2>
+            <h2 className="text-2xl font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-tight">Career Paths</h2>
             <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">
-              As an IT student at Limkokwing University of Creative Technology with hands-on project experience, I am building toward a versatile technical professional career.
+              Distinguished, top-tier Final-Year IT student at Limkokwing University with over three years of executive operational support and hands-on experience in secure full-stack engineering, relational databases, and sandboxed cybersecurity analysis.
             </p>
           </div>
           <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
               "Software Engineer",
-              "Software Developer",
+              "Full-Stack Developer",
+              "Cybersecurity Analyst",
+              "AI Systems Developer",
+              "Database Architect",
               "IT Specialist",
               "Web Developer",
               "System Analyst",
               "IT Consultant",
-              "Cybersecurity Analyst",
-              "Quality Assurance Analyst",
-              "Entrepreneurship",
             ].map((role) => (
               <div
                 key={role}
-                className="flex items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-sm hover:border-red-300 dark:hover:border-red-900 hover:shadow-md transition-all"
+                className="flex items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-sm hover:border-indigo-300 dark:hover:border-indigo-800 hover:shadow-md transition-all"
               >
-                <div className="w-2.5 h-2.5 bg-red-600 rounded-full shrink-0"></div>
+                <div className="w-2.5 h-2.5 bg-indigo-600 dark:bg-indigo-400 rounded-full shrink-0"></div>
                 <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 leading-tight">{role}</span>
               </div>
             ))}
@@ -129,7 +129,7 @@ export default function Home() {
       <section className="py-20" id="work">
         <SectionTitle
           title="Featured Projects"
-          subtitle="Real-world applications built with modern web technologies and AI integration."
+          subtitle="Real-world applications built with modern web technologies, security engineering, and AI integration."
         />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {featuredProjects.map((project, i) => (
@@ -139,7 +139,7 @@ export default function Home() {
         <div className="mt-14 text-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-8 py-4 border-2 border-red-600 text-red-600 rounded-full font-black text-base hover:bg-red-600 hover:text-white transition-all"
+            className="inline-flex items-center gap-2 px-8 py-4 border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-500 rounded-full font-black text-base hover:bg-indigo-600 hover:text-white transition-all"
           >
             View All Projects <ArrowRight size={18} />
           </Link>
@@ -149,12 +149,12 @@ export default function Home() {
       {/* ── Core Competencies ── */}
       <section className="py-20 bg-slate-900 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-8 lg:px-12 sm:rounded-[2.5rem] overflow-hidden relative">
         {/* Decorative blobs */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/20 rounded-full -mr-48 -mt-48 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-red-900/20 rounded-full -ml-40 -mb-40 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600/20 rounded-full -mr-48 -mt-48 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-600/15 rounded-full -ml-40 -mb-40 blur-3xl pointer-events-none" />
 
         <SectionTitle
           title="Core Competencies"
-          subtitle="Languages, frameworks, and specialisations that power my projects."
+          subtitle="Languages, frameworks, cybersecurity tools, and infrastructure powering my work."
           align="center"
           invert
         />
@@ -162,11 +162,11 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10 max-w-6xl mx-auto">
           {skills.map((skill, i) => {
             const icons: Record<string, React.ReactNode> = {
-              Specializations: <Shield size={20} />,
-              Languages:       <Terminal size={20} />,
-              'Frameworks & Web': <Code size={20} />,
-              'IT & Engineering': <Database size={20} />,
-              'Tools & Infrastructure': <Cpu size={20} />,
+              'Software Development': <Code size={20} />,
+              'Cybersecurity & Infrastructure': <Shield size={20} />,
+              'Databases & Tools': <Database size={20} />,
+              'AI & Intelligent Systems': <Cpu size={20} />,
+              'Core CS & Engineering': <Terminal size={20} />,
             };
             return (
               <motion.div
@@ -175,10 +175,10 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="p-7 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:bg-white/10 hover:border-red-500/40 transition-all group"
+                className="p-7 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:bg-white/10 hover:border-indigo-400/40 transition-all group"
               >
                 <h3 className="text-base font-black mb-5 flex items-center gap-3 text-white uppercase tracking-wider">
-                  <span className="text-red-400 group-hover:text-red-300 transition-colors">
+                  <span className="text-indigo-400 group-hover:text-indigo-300 transition-colors">
                     {icons[skill.category] ?? <Globe size={20} />}
                   </span>
                   {skill.category}
@@ -187,7 +187,7 @@ export default function Home() {
                   {skill.items.map(item => (
                     <span
                       key={item}
-                      className="px-3 py-1.5 bg-white/10 text-white/80 text-xs font-semibold rounded-full border border-white/10 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all cursor-default"
+                      className="px-3 py-1.5 bg-white/10 text-white/80 text-xs font-semibold rounded-full border border-white/10 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all cursor-default"
                     >
                       {item}
                     </span>
@@ -218,14 +218,14 @@ export default function Home() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="p-10 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl relative hover:shadow-xl transition-all"
+              className="p-10 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl relative hover:shadow-xl transition-all"
             >
-              <div className="text-7xl text-red-100 dark:text-red-900/30 absolute top-6 right-8 font-black select-none leading-none">"</div>
+              <div className="text-7xl text-indigo-100 dark:text-indigo-900/40 absolute top-6 right-8 font-black select-none leading-none">&ldquo;</div>
               <p className="text-slate-700 dark:text-slate-300 mb-8 font-medium leading-relaxed text-lg relative z-10">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center font-black text-white text-xl shadow-lg shadow-red-100 dark:shadow-none">
+                <div className="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center font-black text-white text-xl shadow-lg shadow-indigo-100 dark:shadow-none">
                   {t.name.charAt(0)}
                 </div>
                 <div>
@@ -241,18 +241,18 @@ export default function Home() {
       {/* ── CTA ── */}
       <section className="py-20 mb-16">
         <div className="p-12 sm:p-16 bg-slate-900 rounded-[2.5rem] text-center text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-900/30 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-slate-900/20 to-sky-900/20 pointer-events-none" />
           <h2 className="text-3xl sm:text-5xl font-black mb-6 relative z-10 tracking-tight">
-            Ready to Build Something <span className="text-red-500">Secure?</span>
+            Ready to Build Something <span className="text-indigo-400">Secure?</span>
           </h2>
           <p className="text-slate-400 text-lg sm:text-xl mb-10 max-w-2xl mx-auto relative z-10 font-medium">
-            Open to collaboration, internships, and freelance projects in AI, software development, and cybersecurity.
+            Open to high-impact associate engineering pipelines, internships, and freelance projects in full-stack development, AI, and cybersecurity.
           </p>
           <a
             href="/Joseph_Nimneh_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-10 py-5 bg-red-600 text-white rounded-full font-black text-lg hover:bg-red-700 transition-all shadow-2xl shadow-red-900/40 relative z-10"
+            className="inline-flex items-center px-10 py-5 bg-indigo-600 text-white rounded-full font-black text-lg hover:bg-indigo-700 transition-all shadow-2xl shadow-indigo-900/40 relative z-10"
           >
             View Resume <ArrowRight className="ml-3" size={22} />
           </a>

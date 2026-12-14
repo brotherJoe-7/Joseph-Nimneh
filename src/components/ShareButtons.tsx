@@ -68,7 +68,7 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
       <button
         onClick={copyLink}
         aria-label="Copy link"
-        className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-full text-slate-600 text-sm font-bold hover:bg-red-600 hover:text-white hover:border-red-600 transition-all"
+        className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-full text-slate-600 dark:text-slate-300 text-sm font-bold hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all"
       >
         <Link2 size={18} />
         {copied ? 'Copied!' : 'Copy Link'}

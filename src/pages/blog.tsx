@@ -14,9 +14,9 @@ const tagIcons: Record<string, React.ReactNode> = {
 };
 
 const accentColors = [
-  { bar: 'bg-red-500',    badge: 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400' },
-  { bar: 'bg-violet-500', badge: 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-400' },
-  { bar: 'bg-blue-500',   badge: 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400' },
+  { bar: 'bg-indigo-500', badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400' },
+  { bar: 'bg-teal-500',   badge: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400' },
+  { bar: 'bg-sky-500',    badge: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400' },
 ];
 
 export default function BlogPage({ sanityPosts = [] }: { sanityPosts: any[] }) {
@@ -65,7 +65,7 @@ export default function BlogPage({ sanityPosts = [] }: { sanityPosts: any[] }) {
                 </div>
 
                 {/* Title */}
-                <h2 className="text-lg font-black leading-snug text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-500 transition-colors">
+                <h2 className="text-lg font-black leading-snug text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   {post.title}
                 </h2>
 
@@ -81,7 +81,7 @@ export default function BlogPage({ sanityPosts = [] }: { sanityPosts: any[] }) {
                   </span>
                   <Link
                     href={`/blog/${post.slug?.current ?? post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-red-600 dark:text-red-500 hover:gap-3 transition-all group/link"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 hover:gap-3 transition-all group/link"
                   >
                     Read <ArrowRight size={13} className="group-hover/link:translate-x-1 transition-transform" />
                   </Link>
@@ -99,7 +99,7 @@ export default function BlogPage({ sanityPosts = [] }: { sanityPosts: any[] }) {
         viewport={{ once: true }}
         className="mt-28 p-10 sm:p-14 bg-slate-900 dark:bg-slate-950 border dark:border-slate-800 rounded-[2.5rem] shadow-2xl overflow-hidden relative"
       >
-        <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full -mr-40 -mt-40 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-600/15 rounded-full -mr-40 -mt-40 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
           <div className="text-center lg:text-left">
             <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-3">Stay in the Loop</h3>
@@ -111,9 +111,9 @@ export default function BlogPage({ sanityPosts = [] }: { sanityPosts: any[] }) {
             <input
               type="email"
               placeholder="Your email address"
-              className="px-6 py-4 bg-white/5 border border-white/10 rounded-full text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-red-600 w-full lg:w-72 font-medium"
+              className="px-6 py-4 bg-white/5 border border-white/10 rounded-full text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full lg:w-72 font-medium"
             />
-            <button className="px-8 py-4 bg-red-600 text-white rounded-full font-black uppercase tracking-widest hover:bg-red-700 transition-all shadow-xl shadow-red-900/30 whitespace-nowrap">
+            <button className="px-8 py-4 bg-indigo-600 text-white rounded-full font-black uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-900/30 whitespace-nowrap">
               Subscribe
             </button>
           </div>
