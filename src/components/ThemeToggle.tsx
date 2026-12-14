@@ -18,7 +18,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="relative p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:ring-2 hover:ring-red-500 transition-all focus:outline-none"
+      className="relative p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:ring-2 hover:ring-indigo-500 transition-all focus:outline-none"
       aria-label="Toggle Theme"
     >
       <AnimatePresence mode="wait" initial={false}>

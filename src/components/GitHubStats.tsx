@@ -56,22 +56,22 @@ export default function GitHubStats({ username }: GitHubStatsProps) {
     {
       label: 'Total Commits',
       value: loading ? '…' : data ? `${data.totalCommits}+` : '—',
-      icon: <GitCommit size={18} className="text-red-500" />,
+      icon: <GitCommit size={18} className="text-indigo-500" />,
     },
     {
       label: 'Repositories',
       value: loading ? '…' : data ? `${data.totalRepos}` : '—',
-      icon: <Github size={18} className="text-red-500" />,
+      icon: <Github size={18} className="text-indigo-500" />,
     },
     {
       label: 'Platform Focus',
       value: 'Web & AI',
-      icon: <Star size={18} className="text-red-500" />,
+      icon: <Star size={18} className="text-indigo-500" />,
     },
     {
       label: 'Code Quality',
       value: 'A+',
-      icon: <GitPullRequest size={18} className="text-red-500" />,
+      icon: <GitPullRequest size={18} className="text-indigo-500" />,
     },
   ];
 
@@ -97,7 +97,7 @@ export default function GitHubStats({ username }: GitHubStatsProps) {
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-6 py-3 bg-slate-900 dark:bg-red-600 text-white rounded-full text-sm font-black uppercase tracking-widest hover:bg-red-600 dark:hover:bg-red-700 transition-all shadow-md whitespace-nowrap"
+          className="px-6 py-3 bg-slate-900 dark:bg-indigo-600 text-white rounded-full text-sm font-black uppercase tracking-widest hover:bg-indigo-600 dark:hover:bg-indigo-700 transition-all shadow-md whitespace-nowrap"
         >
           View Profile
         </a>
@@ -213,7 +213,7 @@ export default function GitHubStats({ username }: GitHubStatsProps) {
         {/* Fallback: use third-party image if no GraphQL calendar data (no PAT) */}
         {!loading && !hasCalendar && (
           <img
-            src={`https://ghchart.rshah.org/dc2626/${username}`}
+            src={`https://ghchart.rshah.org/4f46e5/${username}`}
             alt={`${username}'s GitHub contributions`}
             className="w-full opacity-90 hover:opacity-100 transition-opacity"
           />

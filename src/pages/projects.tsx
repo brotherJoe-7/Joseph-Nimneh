@@ -36,14 +36,14 @@ export default function ProjectsPage() {
         className="mt-24 rounded-3xl overflow-hidden relative"
       >
         <div className="bg-slate-900 p-8 sm:p-14">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-red-600/10 rounded-full -mr-36 -mt-36 blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-600/15 rounded-full -mr-36 -mt-36 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-red-600/20 rounded-2xl flex items-center justify-center">
-                  <Briefcase size={20} className="text-red-400" />
+                <div className="w-10 h-10 bg-indigo-600/20 rounded-2xl flex items-center justify-center">
+                  <Briefcase size={20} className="text-indigo-400" />
                 </div>
-                <span className="text-red-400 text-xs font-black uppercase tracking-widest">Open for Work</span>
+                <span className="text-indigo-400 text-xs font-black uppercase tracking-widest">Open for Work</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-3">
                 Have a Project in Mind?
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
             </div>
             <Link
               href="/contact"
-              className="shrink-0 inline-flex items-center gap-3 px-8 py-4 bg-red-600 text-white rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-red-700 active:scale-95 transition-all shadow-xl shadow-red-900/30 whitespace-nowrap"
+              className="shrink-0 inline-flex items-center gap-3 px-8 py-4 bg-indigo-600 text-white rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 active:scale-95 transition-all shadow-xl shadow-indigo-900/30 whitespace-nowrap"
             >
               Get in Touch <ArrowRight size={18} />
             </Link>

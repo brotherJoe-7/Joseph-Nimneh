@@ -64,8 +64,8 @@ export default function Navbar() {
               className={cn(
                 'text-sm font-black uppercase tracking-widest transition-all pb-0.5',
                 router.pathname === link.href
-                  ? 'text-red-600 border-b-2 border-red-600 dark:text-red-500 dark:border-red-500'
-                  : 'text-slate-700 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-500'
+                  ? 'text-indigo-600 border-b-2 border-indigo-600 dark:text-indigo-400 dark:border-indigo-400'
+                  : 'text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400'
               )}
             >
               {link.name}
@@ -80,7 +80,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="text-slate-400 hover:text-red-600 dark:hover:text-red-500 transition-colors"
+                className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 <Github size={22} />
               </a>
@@ -89,7 +89,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-slate-400 hover:text-red-600 dark:hover:text-red-500 transition-colors"
+                className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 <Linkedin size={22} />
               </a>
@@ -99,7 +99,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-slate-800 dark:text-slate-200 p-2 rounded-xl hover:bg-red-50 dark:hover:bg-slate-800 transition-colors"
+          className="md:hidden text-slate-800 dark:text-slate-200 p-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
         >
@@ -125,7 +125,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     'text-2xl font-black uppercase tracking-tighter',
-                    router.pathname === link.href ? 'text-red-600 dark:text-red-500' : 'text-slate-800 dark:text-slate-200'
+                    router.pathname === link.href ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-800 dark:text-slate-200'
                   )}
                 >
                   {link.name}
@@ -133,8 +133,8 @@ export default function Navbar() {
               ))}
 
               <div className="flex items-center gap-8 pt-6 border-t border-slate-100 dark:border-slate-800 w-full justify-center">
-                <a href="https://github.com/brotherJoe-7" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-red-600 dark:hover:text-red-500"><Github size={28} /></a>
-                <a href="https://www.linkedin.com/in/joseph-nimneh-597782296" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-red-600 dark:hover:text-red-500"><Linkedin size={28} /></a>
+                <a href="https://github.com/brotherJoe-7" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"><Github size={28} /></a>
+                <a href="https://www.linkedin.com/in/joseph-nimneh-597782296" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"><Linkedin size={28} /></a>
               </div>
             </div>
           </motion.div>

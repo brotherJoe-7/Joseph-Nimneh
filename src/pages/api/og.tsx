@@ -32,7 +32,7 @@ export default function handler(request: NextRequest) {
             fontFamily: 'sans-serif', // Vercel OG defaults to a sans serif
           }}
         >
-          {/* Subtle Red glow on the side */}
+          {/* Subtle Indigo glow on the side */}
           <div
             style={{
               position: 'absolute',
@@ -41,8 +41,8 @@ export default function handler(request: NextRequest) {
               bottom: '0',
               width: '600px',
               height: '600px',
-              background: '#dc2626', // red-600
-              opacity: 0.15,
+              background: '#4f46e5', // indigo-600
+              opacity: 0.2,
               borderRadius: '50%',
               // Note: filter blur isn't fully supported in generic Vercel OG without SVGs, but radial gradients work.
               // We'll just use a solid low opacity circle as a design element.
@@ -60,10 +60,10 @@ export default function handler(request: NextRequest) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                backgroundColor: 'rgba(220, 38, 38, 0.15)',
+                backgroundColor: 'rgba(79, 70, 229, 0.2)',
                 padding: '8px 24px',
                 borderRadius: '999px',
-                color: '#f87171',
+                color: '#818cf8',
                 fontSize: 24,
                 fontWeight: 800,
                 letterSpacing: '0.1em',

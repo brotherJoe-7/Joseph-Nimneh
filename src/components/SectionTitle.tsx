@@ -35,7 +35,7 @@ export default function SectionTitle({ title, subtitle, align = 'left', invert =
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className={`h-2 w-24 mt-8 rounded-full origin-left ${align === 'center' ? 'mx-auto' : ''} ${invert ? 'bg-white' : 'bg-red-600'}`}
+        className={`h-2 w-24 mt-8 rounded-full origin-left ${align === 'center' ? 'mx-auto' : ''} ${invert ? 'bg-white' : 'bg-indigo-600 dark:bg-indigo-500'}`}
       />
     </div>
   );
